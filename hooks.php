@@ -7,11 +7,13 @@ if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
-define('SS_ksf_FA_HRM_Contracts', 194 << 8);
+if (!defined('SS_ksf_FA_HRM')) {
+    define('SS_ksf_FA_HRM', 117 << 8);
+}
 if (!defined('SA_HRM_CONTRACTS_VIEW')) {
-    define('SA_HRM_CONTRACTS_VIEW', SS_ksf_FA_HRM_Contracts | 1);
-    define('SA_HRM_CONTRACTS_MANAGE', SS_ksf_FA_HRM_Contracts | 2);
-    define('SA_HRM_CONTRACTS_ADMIN', SS_ksf_FA_HRM_Contracts | 3);
+    define('SA_HRM_CONTRACTS_VIEW', SS_ksf_FA_HRM | 12);
+    define('SA_HRM_CONTRACTS_MANAGE', SS_ksf_FA_HRM | 13);
+    define('SA_HRM_CONTRACTS_ADMIN', SS_ksf_FA_HRM | 14);
 }
 class hooks_ksf_FA_HRM_Contracts extends hooks {
     const RESPONDERS = array('RELATED_TO_FIELDS', 'CONTRACTS_RESOLVE', 'CONTRACTS_FIELDS', 'CONTRACTS_LIST');
@@ -20,7 +22,7 @@ class hooks_ksf_FA_HRM_Contracts extends hooks {
     function install_tabs($app) { }
     function install_options($app) { }
     function install_access() {
-        $security_sections[SS_ksf_FA_HRM_Contracts] = _("Contracts");
+        $security_sections[SS_ksf_FA_HRM] = _("HRM Management");
         $security_areas['SA_HRM_CONTRACTS_VIEW'] = array(SA_HRM_CONTRACTS_VIEW, _("View contracts"));
         $security_areas['SA_HRM_CONTRACTS_MANAGE'] = array(SA_HRM_CONTRACTS_MANAGE, _("Manage contracts"));
         $security_areas['SA_HRM_CONTRACTS_ADMIN'] = array(SA_HRM_CONTRACTS_ADMIN, _("Administer contracts"));
@@ -39,7 +41,7 @@ class hooks_ksf_FA_HRM_Contracts extends hooks {
     }
     public function getModuleConstants(&$data, $opts = null) {
         $data['constants'] = array(
-            'SS_ksf_FA_HRM_Contracts' => SS_ksf_FA_HRM_Contracts,
+            'SS_ksf_FA_HRM' => SS_ksf_FA_HRM,
             'SA_HRM_CONTRACTS_VIEW' => SA_HRM_CONTRACTS_VIEW,
             'SA_HRM_CONTRACTS_MANAGE' => SA_HRM_CONTRACTS_MANAGE,
             'SA_HRM_CONTRACTS_ADMIN' => SA_HRM_CONTRACTS_ADMIN,
